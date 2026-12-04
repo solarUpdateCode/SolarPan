@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="1">
+    <title>SolarPan</title>
+    <license file="../LICENSE.txt" mime-type="text/plain"/>
+    <options customize="never" require-scripts="false"/>
+    <choices-outline>
+        <line choice="default">
+            <line choice="com.solaraudio.solarpan"/>
+        </line>
+    </choices-outline>
+    <choice id="default"/>
+    <choice id="com.solaraudio.solarpan" visible="false">
+        <pkg-ref id="com.solaraudio.solarpan"/>
+    </choice>
+    <pkg-ref id="com.solaraudio.solarpan" version="1.0.0" onConclusion="none">SolarPan-component.pkg</pkg-ref>
+</installer-gui-script>
