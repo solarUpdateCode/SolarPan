@@ -1,0 +1,63 @@
+name: Build & Release SolarPan
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & Build VST3 + Standalone
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release --parallel
+      - name: Build Inno Setup Installer with Agreement Page
+        run: iscc installer/SolarPan.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SolarPan-Windows-Installer
+          path: installer/Output/SolarPan-Windows-Installer.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & Build Universal VST3 + AU + Standalone
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          cmake --build build --config Release --parallel
+      - name: Build macOS .pkg Installer with Agreement Page
+        run: |
+          mkdir -p pkg_root/Library/Audio/Plug-Ins/VST3
+          mkdir -p pkg_root/Library/Audio/Plug-Ins/Components
+          mkdir -p pkg_root/Applications
+          cp -R build/SolarPan_artefacts/Release/VST3/SolarPan.vst3 pkg_root/Library/Audio/Plug-Ins/VST3/
+          cp -R build/SolarPan_artefacts/Release/AU/SolarPan.component pkg_root/Library/Audio/Plug-Ins/Components/
+          cp -R build/SolarPan_artefacts/Release/Standalone/SolarPan.app pkg_root/Applications/
+          pkgbuild --root pkg_root --identifier com.solaraudio.solarpan --version 1.0.0 SolarPan-component.pkg
+          productbuild --distribution installer/distribution.xml --resources . --package-path . SolarPan-macOS-Installer.pkg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SolarPan-macOS-Installer
+          path: SolarPan-macOS-Installer.pkg
+
+  release:
+    needs: [build-windows, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/SolarPan-Windows-Installer/SolarPan-Windows-Installer.exe
+            artifacts/SolarPan-macOS-Installer/SolarPan-macOS-Installer.pkg
