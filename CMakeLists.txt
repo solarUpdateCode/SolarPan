@@ -26,6 +26,8 @@ juce_add_plugin(SolarPan
     PRODUCT_NAME "SolarPan"
 )
 
+juce_generate_juce_header(SolarPan)
+
 set(SOLARPAN_ASSETS Assets/SolarPanLogo.svg)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/Assets/Fonts/NexaBold.otf")
     list(APPEND SOLARPAN_ASSETS Assets/Fonts/NexaBold.otf)
