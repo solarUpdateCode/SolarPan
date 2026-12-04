@@ -1,0 +1,9 @@
+SOLARPAN END USER LICENSE AGREEMENT (EULA)
+Copyright (c) 2026 solaraudio. All rights reserved.
+
+By installing or using SolarPan ("the Software"), you agree to the following terms:
+1. LICENSE GRANT: solaraudio grants you a non-exclusive, non-transferable license to install and use the Software on your personal or studio computers for audio production.
+2. RESTRICTIONS: You may not reverse engineer, decompile, disassemble, redistribute, or resell the Software without prior written permission from solaraudio.
+3. DISCLAIMER: The Software is provided "AS IS" without warranty of any kind. solaraudio is not liable for any damages arising from the use of this Software.
+
+Click "I Agree" / "Accept" to continue installation.
